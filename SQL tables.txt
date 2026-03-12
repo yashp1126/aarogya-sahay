@@ -1,0 +1,70 @@
+create table disease_history (patient_id number, appointment_date date, treatment_cost number, doctor_id number, disease_desc varchar2(100), chronic_flag char(1), foreign key(patient_id) references patient_info(patient_id), foreign key(doctor_id) references doctor_info(doctor_id));
+
+
+SQL> create table doctor_info (Doctor_id number primary key, doctor_name varchar2(100) not null, specialisation varchar2(50), phone_number number(10),password_hash VARCHAR2(255));
+
+create table patient_info (Patient_id number generated always as identity primary key, Patient_name varchar2(100) not null, city varchar2(50),State varchar2(50) not null,profession varchar2(50) not null, Salary number not null, Blood_group varchar2(10), DOB date not null, Address varchar2(100), Phone_number number(10) unique,password VARCHAR2(255) NOT NULL);
+
+create table govt_schemes(scheme_id number primary key, scheme_name varchar2(50), income_limit number(10), min_age number(10), max_age number(10), applicable_state varchar2(10), max_coverage number(20), disease_category VARCHAR2(50),hospital_required CHAR(1),insurance_type VARCHAR2(30),govt_insurance, coverage_type VARCHAR2(30));
+
+create table patient_insurance(patient_id number, policy_name varchar2(50), sum_insured number(10), claim_percent number(5), foreign key(patient_id) references patient_info(patient_id));
+
+create table scheme_mapping(mapping_id number primary key, scheme_id number, disease_name varchar2(50), coverage_percent number, foreign key(scheme_id) references govt_schemes(scheme_id));
+ 
+CREATE TABLE staff_info (
+    staff_uid NUMBER PRIMARY KEY,
+    staff_name VARCHAR2(100) NOT NULL,
+    designation VARCHAR2(50),
+    phone_number NUMBER(10),
+    password_hash VARCHAR2(255) NOT NULL
+);
+
+
+create table insurance_provider(company_id number primary key, company_name varchar2(50));
+create table insurance_policy_master(company_id number, policy_id number primary key, policy_name varchar2(50), sum_insured number, co_payment_percent number, room_rent_limit number, disease_coverage varchar2(200), waiting_period number, foreign key(company_id) references insurance_provider(company_id));
+
+CREATE TABLE patient_purchased_policy(
+  2      patient_policy_id NUMBER PRIMARY KEY,
+  3      patient_id NUMBER,
+ 	 4      policy_id NUMBER,
+  5      start_date DATE,
+  6      end_date DATE,
+  7      remaining_sum_insured NUMBER,
+  8      foreign key(patient_id) references patient_info(patient_id),
+  9      foreign key(policy_id) references insurance_policy_master(policy_id));
+CREATE TABLE claim_history(
+  2      claim_id NUMBER PRIMARY KEY,
+  3      patient_policy_id NUMBER,
+  4      claim_amount NUMBER,
+  5      claim_date DATE,
+  6      hospital_name VARCHAR2(50),
+  7      foreign key(patient_policy_id) references patient_purchased_policy(patient_policy_id));
+
+CREATE TABLE chat_sessions (
+    session_id NUMBER PRIMARY KEY,
+    patient_id NUMBER,
+    created_at DATE DEFAULT SYSDATE,
+    title VARCHAR2(200),
+
+    FOREIGN KEY (patient_id)
+    REFERENCES patient_info(patient_id)
+);
+
+CREATE SEQUENCE chat_session_seq
+START WITH 1
+INCREMENT BY 1;
+CREATE TABLE chat_messages (
+    message_id NUMBER PRIMARY KEY,
+    session_id NUMBER,
+    sender VARCHAR2(20),
+    message_text CLOB,
+    created_at DATE DEFAULT SYSDATE,
+
+    FOREIGN KEY (session_id)
+    REFERENCES chat_sessions(session_id)
+);
+
+CREATE SEQUENCE chat_message_seq
+START WITH 1
+INCREMENT BY 1;
+

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doctor / Staff Login | Aarogya Sahay</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "#000000",
+            secondary: "#0d9488"
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="min-h-screen flex items-center justify-center bg-gradient-to-br from-teal-50 via-white to-orange-600">
+
+  <!-- LOGIN CARD -->
+  <div class="w-full max-w-md bg-white rounded-2xl shadow-lg p-8">
+
+    <!-- LOGO / TITLE -->
+    <div class="text-center mb-6">
+      <h2 class="text-2xl font-bold text-gray-800">
+        Doctor / Staff Login
+      </h2>
+      <p class="text-sm text-gray-500 mt-1">
+        Secure access for healthcare professionals
+      </p>
+    </div>
+
+    <!-- ROLE TOGGLE -->
+    <div class="flex gap-2 mb-6">
+      <button
+        type="button"
+        id="doctorBtn"
+        onclick="selectRole('doctor')"
+        class="flex-1 py-2 rounded-lg text-sm font-medium bg-secondary text-white transition">
+        Doctor
+      </button>
+
+      <button
+        type="button"
+        id="staffBtn"
+        onclick="selectRole('staff')"
+        class="flex-1 py-2 rounded-lg text-sm font-medium bg-gray-100 text-gray-600 transition">
+        Staff
+      </button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <form action="/doctor-staff/login" method="post" class="space-y-4">
+
+      <!-- ROLE (HIDDEN) -->
+      <input type="hidden" name="role" id="role" value="doctor">
+
+      <!-- ID FIELD -->
+      <div>
+        <label class="block text-sm font-medium text-gray-600 mb-1">
+          <span id="idLabel">Doctor ID</span>
+        </label>
+        <input
+  type="number"
+  id="idInput"
+  name="doctorid"
+  required
+  placeholder="Enter ID"
+  class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500">
+
+      </div>
+
+      <!-- PHONE -->
+      <div>
+        <label class="block text-sm font-medium text-gray-600 mb-1">
+          Phone Number
+        </label>
+        <input
+          type="tel"
+          name="phone"
+          required
+          placeholder="10-digit phone number"
+          class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500">
+      </div>
+
+      <!-- PASSWORD -->
+      <div>
+        <label class="block text-sm font-medium text-gray-600 mb-1">
+          Password
+        </label>
+        <input
+          type="password"
+          name="password"
+          required
+          placeholder="Enter password"
+          class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500">
+      </div>
+
+      <!-- SUBMIT -->
+      <button
+        type="submit"
+        class="w-full bg-primary text-white py-2 rounded-lg font-medium hover:bg-gray-800 transition">
+        Login
+      </button>
+
+    </form>
+
+    <!-- FOOTER -->
+    <p class="text-center text-xs text-gray-400 mt-6">
+      © 2026 Aarogya Sahay
+    </p>
+
+  </div>
+
+ <script>
+  function selectRole(role) {
+    const doctorBtn = document.getElementById("doctorBtn");
+    const staffBtn = document.getElementById("staffBtn");
+    const roleInput = document.getElementById("role");
+    const idLabel = document.getElementById("idLabel");
+    const idInput = document.getElementById("idInput");
+
+    if (role === "doctor") {
+      doctorBtn.classList.add("bg-secondary", "text-white");
+      doctorBtn.classList.remove("bg-gray-100", "text-gray-600");
+
+      staffBtn.classList.add("bg-gray-100", "text-gray-600");
+      staffBtn.classList.remove("bg-secondary", "text-white");
+
+      idLabel.innerText = "Doctor ID";
+      idInput.name = "doctorid";      // ✅ IMPORTANT
+      idInput.placeholder = "Enter Doctor ID";
+      roleInput.value = "doctor";
+    } else {
+      staffBtn.classList.add("bg-secondary", "text-white");
+      staffBtn.classList.remove("bg-gray-100", "text-gray-600");
+
+      doctorBtn.classList.add("bg-gray-100", "text-gray-600");
+      doctorBtn.classList.remove("bg-secondary", "text-white");
+
+      idLabel.innerText = "Staff UID";
+      idInput.name = "staff_uid";     // ✅ IMPORTANT
+      idInput.placeholder = "Enter Staff UID";
+      roleInput.value = "staff";
+    }
+  }
+</script>
+
+</body>
+</html> 

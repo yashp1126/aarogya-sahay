@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Doctor Dashboard | Aarogya Sahay</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+<!-- TOP NAV -->
+<nav class="bg-black shadow px-6 py-4 flex justify-between items-center">
+  <div class="flex items-center gap-3">
+    <img src="/static/images/logo1.png" class="h-10 w-18 full">
+    
+  </div>
+
+  <a href="/"
+     class="bg-teal-500 text-white px-4 py-2 rounded-lg hover:bg-white-600">
+    Logout
+  </a>
+</nav>
+
+<!-- DASHBOARD -->
+<div class="p-6 max-w-7xl mx-auto">
+
+  <!-- CARDS -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+
+    <!-- ASSIGNED PATIENTS CARD -->
+    <div onclick="showSection('patients')"
+         class="cursor-pointer bg-white rounded-xl shadow p-6 hover:shadow-lg transition">
+      <h2 class="text-lg font-semibold text-gray-700">🧑‍⚕️ Assigned Patients</h2>
+      <p class="text-sm text-gray-500 mt-2">
+        View admitted patients and disease history
+      </p>
+    </div>
+
+    <!-- CHATBOT CARD -->
+    <a href="/doctor-staff/chatbot"
+         class="bg-white rounded-2xl shadow p-6 hover:shadow-lg transition">
+        <div class="text-4xl mb-4">🤖</div>
+        <h3 class="text-xl font-semibold text-gray-800">Chatbot</h3>
+        <p class="text-gray-600 mt-2">
+            Fetch any real time information from me.
+        </p>
+      </a>
+
+  </div>
+
+  <!-- DYNAMIC CONTENT AREA -->
+
+  <!-- PATIENTS TABLE -->
+  <div id="patients" class="hidden bg-white rounded-xl shadow p-6 transition-all duration-300 ease-in-out">
+    <h3 class="text-lg font-semibold mb-4">Assigned Patients</h3>
+
+    <div class="overflow-x-auto">
+      <table class="w-full border">
+        <thead class="bg-teal-500 text-white">
+          <tr>
+            <th class="p-2">Patient ID</th>
+            <th class="p-2">Name</th>
+            <th class="p-2">Disease</th>
+            <th class="p-2">Date</th>
+            <th class="p-2">Chronic</th>
+            <th class="p-2">Cost (₹)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in patients %}
+          <tr class="text-center border-b hover:bg-gray-50">
+            <td class="p-2">{{ p.patient_id }}</td>
+            <td class="p-2">{{ p.patient_name }}</td>
+            <td class="p-2">{{ p.disease }}</td>
+            <td class="p-2">{{ p.date }}</td>
+            <td class="p-2">{{ "Yes" if p.chronic == "Y" else "No" }}</td>
+            <td class="p-2">{{ p.cost }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+
+
+<!-- JS -->
+<script>
+  function showSection(id) {
+    const section = document.getElementById(id);
+    if (section.classList.contains('hidden')) {
+      section.classList.remove('hidden'); // show
+    } else {
+      section.classList.add('hidden');    // hide
+    }
+  }
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Patient Dashboard | Aarogya Sahay</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-br from-white-50 to-black-100 min-h-screen">
+
+  <!-- Navbar -->
+  <nav class="bg-black shadow px-6 py-4 flex justify-between items-center">
+
+    <!-- Logo + Name -->
+    <div class="flex items-center space-x-3">
+      <!-- Replace src with your logo path -->
+      <img src="/static/images/logo1.png" alt="Aarogya Sahay Logo" class="h-10 w-18 full">
+    </div>
+
+    <!-- Logout Button -->
+    <a href="/logout"
+       class="bg-teal-500 hover:bg-white-600 px-5 py-2 rounded-lg text-sm font-medium transition">
+      Logout
+    </a>
+  </nav>
+
+  <!-- Dashboard Content -->
+  <div class="max-w-6xl mx-auto px-6 py-10">
+    <h2 class="text-3xl font-semibold text-gray-800 mb-8">
+      Welcome, Patient 👋
+    </h2>
+
+    <!-- Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      <!-- My Profile -->
+      <a href="/patient/profile"
+         class="bg-white rounded-2xl shadow-md p-6 hover:shadow-xl transition">
+        <div class="text-4xl mb-4">👤</div>
+        <h3 class="text-xl font-semibold text-gray-800">My Profile</h3>
+        <p class="text-gray-600 mt-2">
+          View your personal details here!
+        </p>
+      </a>
+
+      <!-- Chatbot -->
+      <a href="/patient/chatbot"
+         class="bg-white rounded-2xl shadow-md p-6 hover:shadow-xl transition">
+        <div class="text-4xl mb-4">🤖</div>
+        <h3 class="text-xl font-semibold text-gray-800">Chatbot</h3>
+        <p class="text-gray-600 mt-2">
+            Predict your treatment cost here and know your out-of-pocket expense.
+        </p>
+      </a>
+
+    </div>
+  </div>
+
+</body>
+</html>
+

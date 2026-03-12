@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aarogya Sahay</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "#000000",
+            primaryDark: "#4b5563",
+            secondary: "#0d9488",
+            accent: "#808080",
+            danger: "#2563eb",
+            muted: "#F9FAFB",
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-gradient-to-br bg-primary via-white to-blue-50 text-gray-800">
+
+  <!-- NAVBAR -->
+  <nav class="flex items-center justify-between px-10 py-6">
+    <div class="flex items-center gap-3">
+      <img
+        src="/static/images/logo1.png"
+        alt="Aarogya Sahay Logo"
+        class="h-13 w-24"
+      />
+    </div>
+
+    <div class="hidden md:flex gap-8 text-sm text-gray-600">
+      <a href="#features" class="hover:text-secondary">Features</a>
+      <a href="#about" class="hover:text-secondary">About</a>
+      <a href="#contact" class="hover:text-secondary">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="text-center px-6 py-20">
+    <span class="inline-block bg-teal-100 text-primary px-4 py-1 rounded-full text-sm mb-6">
+      🤖 AI Powered Healthcare Platform
+    </span>
+
+    <h2 class="text-4xl md:text-6xl font-bold leading-tight text-white">
+      Your Health, <span class="text-secondary">Our Priority</span>
+    </h2>
+
+    <p class="max-w-3xl mx-auto mt-6 text-gray-600 text-lg">
+      A smart healthcare system that predicts treatment cost using AI,
+      aligned with government schemes and insurance policies.
+    </p>
+  </section>
+
+  <!-- FEATURES -->
+  <section
+    id="features"
+    class="max-w-6xl mx-auto px-6 pb-20 grid md:grid-cols-3 gap-10">
+
+    <!-- ================= PATIENT CARD ================= -->
+   <div class="group relative bg-accent rounded-2xl shadow-md
+            transition-all duration-300
+            hover:shadow-xl hover:-translate-y-1">
+
+  <div class="p-8">
+    <div class="text-muted text-3xl mb-4">👨‍⚕️</div>
+    <h3 class="font-semibold text-lg mb-2">Patient Portal</h3>
+    <p class="text-white text-sm leading-relaxed">
+      Access medical records, government schemes,
+      and interact with AI assistance.
+    </p>
+  </div>
+
+  <!-- BUTTON PANEL -->
+  <!-- BUTTON PANEL (SLIDES DOWN) -->
+<div
+  class="absolute left-0 right-0 top-full
+         opacity-0 translate-y-2
+         group-hover:opacity-100 group-hover:translate-y-0
+         transition-all duration-300 ease-out
+         pointer-events-none group-hover:pointer-events-auto">
+
+  <div class="p-5 flex gap-3 bg-white rounded-2xl shadow-lg mt-3">
+    <a href="/patient/login"
+       class="flex-1 text-center bg-black text-white py-2 rounded-lg text-sm">
+      Login
+    </a>
+
+    <a href="/patient/register"
+       class="flex-1 text-center border border-black text-black py-2 rounded-lg text-sm">
+      Register
+    </a>
+  </div>
+</div>
+
+</div>
+
+
+    <!-- ================= AI CARD (NO DROPDOWN) ================= -->
+    <div
+      class="bg-accent p-8 rounded-2xl shadow-md
+             transition-all duration-300
+             hover:shadow-xl hover:-translate-y-1">
+
+      <div class="text-secondary text-3xl mb-4">📊</div>
+      <h3 class="font-semibold text-lg mb-2">AI Cost Prediction</h3>
+      <p class="text-white-600 text-sm leading-relaxed">
+        ML models predict approximate treatment costs
+        based on patient attributes.
+      </p>
+    </div>
+
+    <!-- ================= DOCTOR CARD ================= -->
+    <div class="group relative bg-accent rounded-2xl shadow-md
+            transition-all duration-300
+            hover:shadow-xl hover:-translate-y-1">
+
+  <div class="p-8">
+    <div class="text-accent text-3xl mb-4">🔐</div>
+    <h3 class="font-semibold text-lg mb-2">Doctor & Staff Access</h3>
+    <p class="text-white text-sm leading-relaxed">
+      Secure access for doctors and staff to manage
+      patient workflows.
+    </p>
+  </div>
+
+  <!-- BUTTON PANEL (SLIDES DOWN) -->
+<div
+  class="absolute left-0 right-0 top-full
+         opacity-0 translate-y-2
+         group-hover:opacity-100 group-hover:translate-y-0
+         transition-all duration-300 ease-out
+         pointer-events-none group-hover:pointer-events-auto">
+
+  <div class="p-5 flex gap-3 bg-white rounded-2xl shadow-lg mt-3">
+    <a href="/doctor-staff/login"
+       class="flex-1 text-center bg-black text-white py-2 rounded-lg text-sm">
+      Login
+    </a>
+
+    <a href="/doctor-staff/register"
+       class="flex-1 text-center border border-black text-black py-2 rounded-lg text-sm">
+      Register
+    </a>
+  </div>
+</div>
+
+</div>
+
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="text-center py-6 text-sm text-gray-500">
+    © 2026 Aarogya Sahay — All rights reserved
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doctor / Staff Registration</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    function toggleRoleFields() {
+      const role = document.getElementById("role").value;
+      document.getElementById("doctorFields").classList.toggle("hidden", role !== "doctor");
+      document.getElementById("staffFields").classList.toggle("hidden", role !== "staff");
+    }
+  </script>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-teal-50 via-white to-green-500 flex items-center justify-center">
+
+  <div class="bg-white shadow-xl rounded-2xl w-full max-w-md p-8">
+    
+    <h2 class="text-2xl font-bold text-center mb-2">Doctor / Staff Registration</h2>
+    <p class="text-gray-500 text-sm text-center mb-6">
+      Register to access Aarogya Sahay Portal
+    </p>
+
+    <form method="post" action="/doctor-staff/register" class="space-y-4">
+
+      <!-- ROLE -->
+      <div>
+        <label class="text-sm font-medium">Register As</label>
+        <select id="role" name="role" onchange="toggleRoleFields()"
+          class="w-full mt-1 p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-400">
+          <option value="">Select Role</option>
+          <option value="doctor">Doctor</option>
+          <option value="staff">Staff</option>
+        </select>
+      </div>
+
+      <!-- COMMON -->
+      <input type="text" name="fullname" placeholder="fullname"
+        class="w-full p-2 border rounded-lg" required />
+
+      <input type="tel" name="phonenumber" placeholder="Phonenumber"
+        class="w-full p-2 border rounded-lg" required />
+
+      <!-- DOCTOR FIELDS -->
+      <div id="doctorFields" class="hidden space-y-3">
+        <input type="number" name="doctorid" placeholder="Doctor ID"
+          class="w-full p-2 border rounded-lg" />
+
+        <input type="text" name="specialisation" placeholder="Specialisation"
+          class="w-full p-2 border rounded-lg" />
+      </div>
+
+      <!-- STAFF FIELDS -->
+      <div id="staffFields" class="hidden space-y-3">
+        <input type="number" name="staff_uid" placeholder="Staff UID"
+          class="w-full p-2 border rounded-lg" />
+
+        <input type="text" name="designation" placeholder="Designation"
+          class="w-full p-2 border rounded-lg" />
+      </div>
+
+      <!-- PASSWORD -->
+      <input type="password" name="password" placeholder="Password"
+        class="w-full p-2 border rounded-lg" required />
+
+      <button type="submit"
+        class="w-full bg-teal-500 hover:bg-teal-600 text-white py-2 rounded-lg font-medium transition">
+        Register
+      </button>
+
+    </form>
+
+    <p class="text-center text-sm text-gray-500 mt-4">
+      Already registered?
+      <a href="/doctor-staff/login" class="text-teal-500 hover:underline">Login</a>
+    </p>
+
+  </div>
+
+</body>
+</html>

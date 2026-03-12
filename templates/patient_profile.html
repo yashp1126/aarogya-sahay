@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Patient Profile | Aarogya Sahay</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+
+    <!-- Top Navbar -->
+    <nav class="bg-black shadow-md px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center space-x-3">
+            <!-- Logo -->
+            <img src="/static/images/logo1.png" alt="Logo" class="h-10 w-18 full">
+            
+        </div>
+
+        <a href="/patient/dashboard"
+           class="bg-teal-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition">
+            ← Dashboard
+        </a>
+    </nav>
+
+    <!-- Profile Container -->
+    <div class="max-w-4xl mx-auto mt-10 px-6">
+
+        <!-- Profile Card -->
+        <div class="bg-white rounded-2xl shadow-xl p-8">
+
+            <!-- Header -->
+            <div class="flex items-center space-x-6 mb-8">
+                <div class="h-24 w-24 rounded-full bg-teal-600 flex items-center justify-center text-white text-3xl font-bold">
+                    {{ patient.name[0] }}
+                </div>
+
+                <div>
+                    <h2 class="text-3xl font-bold text-gray-800">
+                        {{ patient.name }}
+                    </h2>
+                    <p class="text-gray-500">
+                        Patient ID: {{ patient.patient_id }}
+                    </p>
+                </div>
+            </div>
+
+            <!-- Info Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <div class="bg-indigo-50 p-4 rounded-xl">
+                    <p class="text-sm text-gray-500">Phone Number</p>
+                    <p class="text-lg font-semibold text-gray-800">
+                        {{ patient.phone }}
+                    </p>
+                </div>
+
+                <div class="bg-indigo-50 p-4 rounded-xl">
+                    <p class="text-sm text-gray-500">Date of Birth</p>
+                    <p class="text-lg font-semibold text-gray-800">
+                        {{ patient.dob }}
+                    </p>
+                </div>
+
+                <div class="bg-indigo-50 p-4 rounded-xl">
+                    <p class="text-sm text-gray-500">City</p>
+                    <p class="text-lg font-semibold text-gray-800">
+                        {{ patient.city }}
+                    </p>
+                </div>
+                <div class="bg-indigo-50 p-4 rounded-xl">
+                    <p class="text-sm text-gray-500">State</p>
+                    <p class="text-lg font-semibold text-gray-800">
+                        {{ patient.State }}
+                    </p>
+                </div>
+                <div class="bg-indigo-50 p-4 rounded-xl">
+                    <p class="text-sm text-gray-500">Profession</p>
+                    <p class="text-lg font-semibold text-gray-800">
+                        {{ patient.profession }}
+                    </p>
+                </div>
+                <div class="bg-indigo-50 p-4 rounded-xl">
+                    <p class="text-sm text-gray-500">Salary</p>
+                    <p class="text-lg font-semibold text-gray-800">
+                        {{ patient.Salary }}
+                    </p>
+                </div>
+
+                <div class="bg-indigo-50 p-4 rounded-xl">
+                    <p class="text-sm text-gray-500">Blood Group</p>
+                    <p class="text-lg font-semibold text-gray-800">
+                        {{ patient.blood_group }}
+                    </p>
+                </div>
+
+                <div class="md:col-span-2 bg-indigo-50 p-4 rounded-xl">
+                    <p class="text-sm text-gray-500">Address</p>
+                    <p class="text-lg font-semibold text-gray-800">
+                        {{ patient.address }}
+                    </p>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="mt-10 flex justify-end space-x-4">
+                <button
+                    class="px-6 py-2 rounded-lg bg-teal-600 text-white hover:bg-indigo-700 transition">
+                    Edit Profile
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

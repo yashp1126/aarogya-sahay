@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Aarogya Sahay Assistant</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+display:flex;
+height:100vh;
+background:#f2f4f7;
+}
+
+/* sidebar */
+
+.sidebar{
+width:260px;
+background:#111;
+color:white;
+padding:15px;
+display:flex;
+flex-direction:column;
+}
+
+.sidebar h2{
+margin-top:0;
+}
+
+.new-chat{
+background:white;
+color:black;
+border:none;
+padding:10px;
+cursor:pointer;
+margin-bottom:15px;
+}
+
+.chat-list{
+flex:1;
+overflow-y:auto;
+}
+
+.chat-item{
+padding:8px;
+cursor:pointer;
+border-bottom:1px solid #333;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.chat-item:hover{
+background:#333;
+}
+
+.delete-btn{
+color:red;
+cursor:pointer;
+font-size:14px;
+}
+
+/* main */
+
+.main{
+flex:1;
+display:flex;
+flex-direction:column;
+}
+
+.header{
+background:black;
+color:white;
+padding:15px;
+text-align:center;
+font-size:20px;
+}
+
+.chat-container{
+flex:1;
+overflow-y:auto;
+padding:20px;
+}
+
+.message{
+margin-bottom:15px;
+}
+
+.user{
+text-align:right;
+}
+
+.bot{
+text-align:left;
+}
+
+.input-area{
+display:flex;
+padding:15px;
+background:white;
+border-top:1px solid #ddd;
+gap:10px;
+}
+
+input{
+flex:1;
+padding:12px;
+font-size:16px;
+}
+
+button{
+padding:10px 20px;
+background:black;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+@keyframes blink{
+50%{opacity:0;}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>Chats</h2>
+
+<button class="new-chat" onclick="createNewChat()">+ New Chat</button>
+
+<div id="chatList" class="chat-list"></div>
+
+<a href="/patient/dashboard" style="color:white;margin-top:10px;">← Back</a>
+
+</div>
+
+<div class="main">
+
+<div class="header">
+Aarogya Sahay Health Assistant
+</div>
+
+<div id="chat" class="chat-container"></div>
+
+<div class="input-area">
+<input id="messageInput" placeholder="Type your message..." />
+<button id="sendBtn" onclick="sendMessage()">Send</button>
+</div>
+
+</div>
+
+<script>
+
+let currentSessionId=null;
+
+/* typing animation */
+
+function typeText(element,text,speed=30){
+
+let words=text.split(" ");
+let i=0;
+
+let cursor=document.createElement("span");
+cursor.innerHTML="▋";
+cursor.style.animation="blink 1s infinite";
+
+element.appendChild(cursor);
+
+function typing(){
+
+if(i<words.length){
+
+cursor.remove();
+element.innerHTML+=words[i]+" ";
+element.appendChild(cursor);
+
+i++;
+
+document.getElementById("chat").scrollTop=
+document.getElementById("chat").scrollHeight;
+
+setTimeout(typing,speed);
+
+}else{
+cursor.remove();
+}
+
+}
+
+typing();
+
+}
+
+
+/* load chat history */
+
+async function loadHistory(sessionId){
+
+currentSessionId = sessionId;
+
+let chat = document.getElementById("chat");
+chat.innerHTML = "";
+
+let res = await fetch(`/chat/history/${sessionId}`);
+let data = await res.json();
+console.log("History data:",data);
+
+
+if(!data.messages || data.messages.length === 0){
+    chat.innerHTML = "<i>No messages yet</i>";
+    return;
+}
+
+data.messages.forEach(m => {
+
+let div = document.createElement("div");
+
+div.className = "message " + (m.sender === "user" ? "user" : "bot");
+
+div.innerHTML =
+`<b>${m.sender === "user" ? "You" : "Assistant"}:</b> ${m.message}`;
+
+chat.appendChild(div);
+
+});
+
+chat.scrollTop = chat.scrollHeight;
+
+}
+
+
+/* delete chat */
+
+async function deleteChat(sessionId,element){
+
+await fetch(`/chat/delete/${sessionId}`,{
+method:"DELETE"
+});
+
+element.parentElement.remove();
+
+document.getElementById("chat").innerHTML="";
+
+}
+
+
+/* sidebar item */
+
+function addChatToSidebar(sessionId){
+
+let list=document.getElementById("chatList");
+
+let item=document.createElement("div");
+item.className="chat-item";
+
+let title=document.createElement("span");
+title.innerText="Chat "+sessionId;
+title.onclick=()=>loadHistory(sessionId);
+
+let del=document.createElement("span");
+del.innerHTML="🗑";
+del.className="delete-btn";
+del.onclick=(e)=>{
+e.stopPropagation();
+deleteChat(sessionId,del);
+};
+
+item.appendChild(title);
+item.appendChild(del);
+
+list.prepend(item);
+
+}
+
+
+/* create new chat */
+
+async function createNewChat(){
+
+let res=await fetch("/chat/new",{method:"POST"});
+let data=await res.json();
+
+currentSessionId=data.session_id;
+
+addChatToSidebar(data.session_id);
+
+document.getElementById("chat").innerHTML="";
+
+}
+
+
+/* typing dots */
+
+let dotsInterval;
+
+function animateDots(){
+
+let dots=document.getElementById("dots");
+let count=1;
+
+dotsInterval=setInterval(()=>{
+count=(count%3)+1;
+dots.innerHTML=".".repeat(count);
+},500);
+
+}
+
+function stopDots(){
+clearInterval(dotsInterval);
+}
+
+
+/* send message */
+
+async function sendMessage(){
+
+let input=document.getElementById("messageInput");
+let message=input.value.trim();
+
+if(!message)return;
+
+let chat=document.getElementById("chat");
+
+chat.innerHTML+=`<div class="message user"><b>You:</b> ${message}</div>`;
+
+input.value="";
+
+let typingDiv=document.createElement("div");
+typingDiv.className="message bot";
+typingDiv.id="typing";
+
+typingDiv.innerHTML="<b>Assistant:</b> typing<span id='dots'>.</span>";
+
+chat.appendChild(typingDiv);
+
+animateDots();
+
+chat.scrollTop=chat.scrollHeight;
+
+let response=await fetch("/chat/patient",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+message:message,
+session_id:currentSessionId
+})
+});
+
+let data=await response.json();
+
+stopDots();
+document.getElementById("typing").remove();
+
+let botMsg=document.createElement("div");
+botMsg.className="message bot";
+
+let label=document.createElement("b");
+label.innerText="Assistant: ";
+
+let textSpan=document.createElement("span");
+
+botMsg.appendChild(label);
+botMsg.appendChild(textSpan);
+
+chat.appendChild(botMsg);
+
+typeText(textSpan,data.response);
+
+chat.scrollTop=chat.scrollHeight;
+
+}
+
+
+/* enter key send */
+
+const inputBox=document.getElementById("messageInput");
+const sendBtn=document.getElementById("sendBtn");
+
+inputBox.addEventListener("keydown",function(event){
+
+if(event.key==="Enter"){
+
+event.preventDefault();
+sendBtn.click();
+
+}
+
+});
+
+
+/* initial load */
+window.onload = async function(){
+
+let res = await fetch("/chat/sessions");
+let data = await res.json();
+
+let sessions = data.sessions;
+
+let chat = document.getElementById("chat");
+
+if(!sessions || sessions.length === 0){
+
+    await createNewChat();
+
+    let botMsg=document.createElement("div");
+    botMsg.className="message bot";
+
+    let label=document.createElement("b");
+    label.innerText="Assistant: ";
+
+    let textSpan=document.createElement("span");
+
+    botMsg.appendChild(label);
+    botMsg.appendChild(textSpan);
+
+    chat.appendChild(botMsg);
+
+    let welcomeText =
+    "Hello 👋 I am Aarogya Sahay AI. "+
+    "I can help estimate treatment cost, check scheme eligibility, "+
+    "apply insurance policies and calculate out-of-pocket expenses.";
+
+    typeText(textSpan,welcomeText);
+
+}
+else{
+
+    sessions.forEach(s=>{
+        addChatToSidebar(s.session_id);
+    });
+
+    loadHistory(sessions[0].session_id);
+
+}
+
+};
+
+</script>
+
+</body>
+</html>

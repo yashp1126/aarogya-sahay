@@ -1,0 +1,35 @@
+Aarogya sahay - An AI-Driven Hospital Information System for Personalized Healthcare Scheme Assistance,
+Treatment Cost Prediction, and Paperless Patient Record Management,
+the above is my project title for my website, 
+now for the first page of my website when someone access it. 
+i want a beautiful Ui with option for profile creation/register and login for patients, admin login option, doctor/staff login because there are 3 roles in this website. 
+
+
+role of a person to be added in the registration: central govt employee, dependent or a dependent
+
+
+cost prediction logic
+insurance policy module 
+paper less record management for the doctor side ( for this will have to fill the dummy records of the patient)
+
+
+i suffered from TB and was admitted in a hospital for 25 days, i was given several medications. my yearly income is less then 200,000, predict my approximate treatment cost and tell me the out of pocket expense i'll have to pay. and ya i don;t have any government scheme.
+
+
+ i suffered from covid-19 and was admitted in a hospital for 15 days, i was given several medications. my yearly income is less then 200,000, predict my approximate treatment cost and tell me the out of pocket expense i'll have to pay. and ya i don;t have any government scheme.
+
+ i suffered from viral flu and was admitted in a hospital for 6 days, i was given several medications and i am from Gujarat, check if any national scheme is applicable to me, my yearly income is less then 200,000, predict my approximate treatment cost and tell me the out of pocket expense i'll have to pay. and ya i don't have any government scheme.
+
+
+		
+
+i suffered from hypertension and was admitted in hospital for 10 days, i was given several medications. predict the approximate cost of treatment and tell me the out of pocket expense.
+
+
+i am suffering from kidney failure since a few months, again i was admitted in the hospital and was kept on dialysis. my length of stay was 12 days and the type of room in which i stayed was private. i have an insurance policy. tell me how much insurance claim i can make from the same and if i can, just compute my out of pocket expense.
+
+i was pregnant and expecting my 2nd child before 2 days, for delivery i was admitted to a hospital, i don't have any insurance policy. my income is less than 50000 and i am 29 years old. predict my approx cost of treatment and tell me out of pocket expense if i can get benefit from any scheme.
+
+
+i am suffering from asthama and was admitted in hospital for 7 days and was given several medications. i don't have any insurance policy, just predict my treatment cost and calculate out of pocket expense. i am 25 years old and my income is 500000
+	

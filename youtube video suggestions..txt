@@ -1,0 +1,90 @@
+🚀 Best YouTube Channels & Tutorials to Learn Regression Models
+🎓 1️⃣ Linear Regression (Baseline Model)
+StatQuest with Josh Starmer
+
+👉 Best explanation of what regression really means
+🔗 https://www.youtube.com/c/statquest
+
+🔹 Specific playlist/video:
+Linear Regression Explained
+🔗 https://www.youtube.com/watch?v=nk2CQITm_eo
+
+Why it’s good:
+✔ Simple math intuition
+✔ Great visuals
+✔ Easily understood even if new to ML
+
+Krish Naik
+
+🔗 https://www.youtube.com/c/KrishNaik
+
+🔹 Video:
+Linear Regression in Python
+🔗 https://www.youtube.com/watch?v=PaFPbb66DxQ
+
+Why this channel?
+✔ Practical Python + scikit-learn
+✔ Good for real data coding
+
+📈 2️⃣ Decision Tree Regression (Comparison Model)
+Codebasics
+
+🔗 https://www.youtube.com/c/codebasics
+
+🔹 Video:
+Decision Tree Regression Tutorial
+🔗 https://www.youtube.com/watch?v=7VeUPuFGJHk
+
+Why it’s good:
+✔ Step-by-step coding
+✔ Regression case (not just classification)
+
+Krish Naik
+
+🔗 https://www.youtube.com/c/KrishNaik
+
+🔹 Video:
+Decision Tree Regressor in Python
+🔗 https://www.youtube.com/watch?v=3vZ…
+ (search “Decision Tree Regressor Krish Naik”)
+
+Why?
+✔ Real Python implementation
+✔ Easy to follow
+
+🌲 3️⃣ Random Forest Regression (Final Model)
+Codebasics
+
+🔗 https://www.youtube.com/c/codebasics
+
+🔹 Video:
+Random Forest Regression
+🔗 https://www.youtube.com/watch?v=J4Wdy0Wcsi4
+
+Why it’s great:
+✔ Easy explanation with Python demo
+✔ Shows how Random Forest fits multiple trees
+
+Krish Naik
+
+🔗 https://www.youtube.com/c/KrishNaik
+
+🔹 Video:
+Random Forest Regressor in Python
+🔗 https://www.youtube.com/watch?v=IgKLP4Z
+.. (search channel + “Random Forest Regressor”)
+
+Why?
+✔ Practical & industry-oriented
+
+🧠 4️⃣ Full Regression Playlist (All in One)
+freeCodeCamp.org
+
+🔗 https://www.youtube.com/c/Freecodecamp
+
+🔹 Video:
+Machine Learning Full Course (Regression + more)
+🔗 https://www.youtube.com/watch?v=GJo…
+ (search “ML Python regression freecodecamp”)
+
+✔ Great if you want concept + code in one go

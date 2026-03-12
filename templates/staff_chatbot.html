@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Aarogya Sahay Assistant</title>
+
+<style>
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f2f4f7;
+}
+
+.header {
+    background: rgb(28, 169, 94);
+    color: white;
+    padding: 15px;
+    font-size: 20px;
+    text-align: center;
+}
+
+.chat-container {
+    height: calc(100vh - 120px);
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.message {
+    margin-bottom: 15px;
+}
+
+.user {
+    text-align: right;
+    color: black;
+}
+
+.bot {
+    text-align: left;
+    color: black;
+}
+
+.input-area {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background: white;
+    padding: 15px;
+    display: flex;
+    gap: 10px;
+    border-top: 1px solid #ddd;
+    box-sizing: border-box;
+}
+
+input {
+    flex: 1;
+    padding: 12px;
+    font-size: 16px;
+}
+
+button {
+    padding: 10px 20px ;
+    background: black;
+    color: white;
+    border:none;
+    cursor: pointer;
+}
+
+/* blinking cursor */
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    Aarogya Sahay Health Assistant
+</div>
+
+<div id="chat" class="chat-container"></div>
+
+<div class="input-area">
+    <input id="messageInput"
+           placeholder="Let me know the details here..." />
+    <button id="sendBtn" onclick="sendMessage()">Send</button>
+</div>
+
+<script>
+
+/* ============================= */
+/* Gemini style typing animation */
+/* ============================= */
+function typeText(element, text, speed = 30) {
+
+    let words = text.split(" ");
+    let i = 0;
+
+    let cursor = document.createElement("span");
+    cursor.innerHTML = "▋";
+    cursor.style.animation = "blink 1s infinite";
+    element.appendChild(cursor);
+
+    function typing() {
+        if (i < words.length) {
+
+            cursor.remove();
+            element.innerHTML += words[i] + " ";
+            element.appendChild(cursor);
+
+            i++;
+
+            document.getElementById("chat").scrollTop =
+                document.getElementById("chat").scrollHeight;
+
+            setTimeout(typing, speed);
+
+        } else {
+            cursor.remove();
+        }
+    }
+
+    typing();
+}
+
+
+/* ============================= */
+/* Animate FIRST welcome message */
+/* ============================= */
+window.onload = function() {
+
+    let chat = document.getElementById("chat");
+
+    let botMsg = document.createElement("div");
+    botMsg.className = "message bot";
+
+    let label = document.createElement("b");
+    label.innerText = "Assistant: ";
+
+    let textSpan = document.createElement("span");
+
+    botMsg.appendChild(label);
+    botMsg.appendChild(textSpan);
+    chat.appendChild(botMsg);
+
+    let welcomeText =
+        "Hello Doctors and staff members👋 I am Aarogya Sahay AI. " +
+        "I can help you fetch the required medical records of the patient, " +
+        "without you having to navigate through thick & big files in cupboard. " +
+        "Please tell me which record do you want by specifying the patient's detail.";
+
+    typeText(textSpan, welcomeText);
+};
+
+
+/* ============================= */
+/* Typing dots animation */
+/* ============================= */
+let dotsInterval;
+
+function animateDots() {
+    let dots = document.getElementById("dots");
+    let count = 1;
+
+    dotsInterval = setInterval(() => {
+        count = (count % 3) + 1;
+        dots.innerHTML = ".".repeat(count);
+    }, 500);
+}
+
+function stopDots() {
+    clearInterval(dotsInterval);
+}
+
+
+/* ============================= */
+/* Send message */
+/* ============================= */
+async function sendMessage() {
+
+    let input = document.getElementById("messageInput");
+    let message = input.value.trim();
+    if (!message) return;
+
+    let chat = document.getElementById("chat");
+
+    chat.innerHTML += `<div class="message user"><b>You:</b> ${message}</div>`;
+    input.value = "";
+
+    /* typing indicator */
+    let typingDiv = document.createElement("div");
+    typingDiv.className = "message bot";
+    typingDiv.id = "typing";
+    typingDiv.innerHTML = "<b>Assistant:</b> typing<span id='dots'>.</span>";
+
+    chat.appendChild(typingDiv);
+    animateDots();
+
+    chat.scrollTop = chat.scrollHeight;
+
+    let response = await fetch("/chat/staff", {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({message: message})
+    });
+
+    let data = await response.json();
+
+    stopDots();
+    document.getElementById("typing").remove();
+
+    let botMsg = document.createElement("div");
+    botMsg.className = "message bot";
+
+    let label = document.createElement("b");
+    label.innerText = "Assistant: ";
+
+    let textSpan = document.createElement("span");
+
+    botMsg.appendChild(label);
+    botMsg.appendChild(textSpan);
+    chat.appendChild(botMsg);
+
+    typeText(textSpan, data.response);
+
+    chat.scrollTop = chat.scrollHeight;
+}
+
+
+/* ============================= */
+/* Press Enter to send */
+/* ============================= */
+const inputBox = document.getElementById("messageInput");
+const sendBtn = document.getElementById("sendBtn");
+
+inputBox.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        sendBtn.click();
+    }
+});
+
+</script>
+
+<br>
+<a href="/patient-dashboard">← Back</a>
+
+</body>
+</html>
